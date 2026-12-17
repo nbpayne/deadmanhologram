@@ -7,8 +7,12 @@ description: >
   each paired with a soundscape for an immersive reading experience.
   The first book is The Descent.
 author: Deadman Hologram
-baseurl: ""
-url: "https://deadmanhologram.com"
+# Preview on GitHub Pages. When going live on the custom domain, switch to:
+#   baseurl: ""
+#   url: "https://deadmanhologram.com"
+# and restore the CNAME file (see README).
+baseurl: "/deadmanhologram"
+url: "https://nbpayne.github.io"
 repository: "nbpayne/deadmanhologram"
 locale: en_AU
 lang: en-AU

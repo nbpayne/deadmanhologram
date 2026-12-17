@@ -40,8 +40,12 @@ The form posts with `fetch` and shows inline success and error messages. Without
 
 ## Deploying to GitHub Pages
 
-1. Push to GitHub, then go to **Settings → Pages** and choose **Deploy from a branch**, `main`, `/ (root)`.
-2. `CNAME` already contains `deadmanhologram.com`.
+**Current state: client preview** at <https://nbpayne.github.io/deadmanhologram/> (`baseurl: "/deadmanhologram"`, no `CNAME`). Pages deploys from the `main` branch, `/ (root)`.
+
+### Going live on deadmanhologram.com
+
+1. In `_config.yml`, set `baseurl: ""` and `url: "https://deadmanhologram.com"`.
+2. Add a `CNAME` file containing `deadmanhologram.com` (or set the custom domain under **Settings → Pages**, which commits one).
 3. Change the DNS at the registrar (currently GoDaddy):
    - Apex `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - Apex `AAAA` records: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
