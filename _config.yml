@@ -10,7 +10,8 @@ author: Deadman Hologram
 # Preview on GitHub Pages. When going live on the custom domain, switch to:
 #   baseurl: ""
 #   url: "https://deadmanhologram.com"
-# and restore the CNAME file (see README).
+# and restore the CNAME file (see README), and remove `noindex`.
+noindex: true # adds <meta name="robots" content="noindex"> to every page
 baseurl: "/deadmanhologram"
 url: "https://nbpayne.github.io"
 repository: "nbpayne/deadmanhologram"

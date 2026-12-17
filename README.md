@@ -44,7 +44,7 @@ The form posts with `fetch` and shows inline success and error messages. Without
 
 ### Going live on deadmanhologram.com
 
-1. In `_config.yml`, set `baseurl: ""` and `url: "https://deadmanhologram.com"`.
+1. In `_config.yml`, set `baseurl: ""` and `url: "https://deadmanhologram.com"`, and delete the `noindex: true` line (the preview is hidden from search engines).
 2. Add a `CNAME` file containing `deadmanhologram.com` (or set the custom domain under **Settings → Pages**, which commits one).
 3. Change the DNS at the registrar (currently GoDaddy):
    - Apex `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
