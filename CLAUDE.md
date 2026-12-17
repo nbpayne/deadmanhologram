@@ -1,67 +1,112 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository. **Read "Project status" first.** It records where the project is and what's left to do.
+
+## Project status (updated 2026-12-17)
+
+This repo is the new website for **Deadman Hologram**, an independent comic series by the client. It replaces the client's old GoDaddy Website Builder site at deadmanhologram.com. The repo owner (Nick) is building it for the client.
+
+**Current phase: client preview.** The site is live **only** at <https://nbpayne.github.io/deadmanhologram/> while waiting for client approval.
+
+- **GitHub:** repo `nbpayne/deadmanhologram` (public). Pages builds from `main` at `/ (root)` with the classic `github-pages` Jekyll build. There's no Actions workflow. Every push to `main` redeploys. The `gh` CLI is installed and logged in as `nbpayne`.
+- **Branches:** `site-rebuild` is the original feature branch and is the same as `main`. Work on `main` directly or on a new branch, as asked.
+- **Preview config in `_config.yml`:** `baseurl: "/deadmanhologram"`, `url: "https://nbpayne.github.io"`, `noindex: true`. There is **no** `CNAME` file. It was removed on purpose so Pages doesn't redirect to the real domain yet.
+
+### Already done
+- Bootstrapped from `nbpayne/jekyll-starter`, then redesigned as a dark theme using the DH logo and the red from *The Descent* cover. The accent is red, not the cyan first planned.
+- Pages: home, blog, the one migrated post, about, contact and 404.
+- The post "Welcome to Deadman Hologram" (2026-08-19) was migrated from the GoDaddy blog with a light copyedit. The old URL `/f/welcome-to-deadman-hologram` redirects to it through `jekyll-redirect-from`.
+- Contact form markup and JS for Formspree. It's switched off until a form ID is set.
+- Preview hidden from search engines (`noindex`).
+
+### Remaining tasks (in order)
+
+1. **Formspree contact form.** Blocked until Nick confirms the recipient email.
+   - Nick, or the client, signs up at <https://formspree.io> with that email and creates a form. **Claude must not create the account or enter credentials;** that's the user's job.
+   - Put the form ID (the part after `https://formspree.io/f/`) in `formid:` in `_config.yml`, then commit and push.
+   - Check: `/contact/` now shows the form, not the "isn't set up yet" notice. Ask Nick to send a real test message and confirm it arrives. With a fake ID, the inline error path was already tested and works.
+2. **About page copy.** `about.md` holds placeholder text drawn from the blog post and is marked `TODO(owner)`. Replace it with the client's own bio when Nick supplies it. Don't invent biographical facts.
+3. **Client review.** Make any changes the client asks for and push to `main`, which updates the preview. Then wait for Nick to say the client has approved.
+4. **Go live on deadmanhologram.com.** Do this **only after Nick explicitly confirms approval.**
+   1. In `_config.yml`:
+      - set `baseurl: ""`
+      - set `url: "https://deadmanhologram.com"`
+      - **delete** the `noindex: true` line
+      - remove the "Preview on GitHub Pages" comment block
+   2. Create a `CNAME` file containing exactly `deadmanhologram.com`.
+   3. Run `bundle exec jekyll build` and check there are no errors. Grep `_site` for leftover `/deadmanhologram/` paths and for `noindex`; both should be gone.
+   4. Commit and push to `main`.
+   5. Set the custom domain on Pages: `gh api -X PUT repos/nbpayne/deadmanhologram/pages -f cname=deadmanhologram.com`
+   6. **DNS** (Nick does this, in GoDaddy). The registrar and DNS host are both GoDaddy (nameservers `ns73`/`ns74.domaincontrol.com`). Current records point at GoDaddy Website Builder: apex `A` 76.223.105.230 and 13.248.243.5, `www` → apex. Change them to:
+      - Apex `A`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (remove the two old A records)
+      - Apex `AAAA`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+      - `www`: `CNAME` → `nbpayne.github.io`
+      - The domain may need disconnecting from the Website Builder site first. Nick should cancel the Builder plan only after the new site is live.
+      - Optional but recommended: verify the domain in GitHub (**Settings → Pages → Verified domains**). It's a TXT record that prevents domain takeover.
+   7. Check DNS with `dig +short deadmanhologram.com A` and `dig +short www.deadmanhologram.com`. Propagation can take hours.
+   8. Once GitHub has issued the certificate (the API field `https_certificate.state` reads `approved`), turn on HTTPS: `gh api -X PUT repos/nbpayne/deadmanhologram/pages -F https_enforced=true`
+   9. Check: `curl -sI https://deadmanhologram.com/` returns 200, and `http://` and `www` redirect to `https://deadmanhologram.com/`. All pages load, `/f/welcome-to-deadman-hologram/` redirects, and no page has the `robots` noindex meta.
+   10. Optional after launch: in `robots.txt`, the sitemap line already points at deadmanhologram.com. Submit the sitemap in Google Search Console if Nick wants.
+5. Update this "Project status" section as tasks are completed.
+
+### Rules for this project
+- Never push DNS changes, cancel GoDaddy services, or go live without Nick's explicit go-ahead in the current session.
+- Commits end with the attribution line the session specifies.
+- The site is the client's brand: don't invent facts about the comics, release dates or the creator.
 
 ## Commands
 
 **Install dependencies (first time):**
 ```sh
-bundle install   # Jekyll and Ruby gems
-yarn             # Node/Gulp dev tools + client-side deps (Bootstrap, jQuery)
+bundle install   # Jekyll and Ruby gems (github-pages)
+yarn             # Gulp, Sass, ESLint, Bootstrap
 ```
 
-**Development (build + serve + watch):**
+`gulp` isn't installed globally, so run it through Yarn:
+
 ```sh
-gulp             # Full build, start Jekyll with livereload, watch for changes
+yarn gulp            # clean → css → lintJS → js → jekyll serve (livereload) → watch
+yarn gulp css        # rebuild CSS only
+yarn gulp lintJS     # lint __js/
+yarn gulp js         # rebuild JS bundles
+bundle exec jekyll build   # one-off build to _site/ (fails loudly on Liquid errors)
+bundle exec jekyll serve   # serve at http://127.0.0.1:4000/deadmanhologram/ while baseurl is set
 ```
 
-**Build + serve (no file watching):**
-```sh
-gulp build
-```
+`yarn gulp` and `yarn gulp build` start a long-running `jekyll serve`, so run them in the background. To build only the assets, run `clean`, `css`, `lintJS` and `js` one after another.
 
-**Watch CSS/JS only (Jekyll already running):**
-```sh
-gulp liveReload
-```
-
-Site is served at `http://127.0.0.1:4000` with `--livereload`, `--drafts`, and `--future` flags.
+**GitHub Pages does not run Gulp.** After changing `__sass/` or `__js/`, rebuild and **commit the generated `css/` and `js/` files**.
 
 ## Build pipeline
 
-The Gulp pipeline runs in this order:
-
-1. **`clean`** — deletes `css/**/*` and `js/**/*`
-2. **`css`** — compiles `__sass/**/*.scss` → `css/` (unminified + `.min.css` with sourcemap)
-3. **`lintJS`** — ESLints `__js/**/*.js`
-4. **`js`** — bundles `node_modules/jquery` → `js/vendor.min.js`, `node_modules/bootstrap` → `js/bootstrap.min.js`, `__js/**/*.js` → `js/app.min.js` (all uglified with sourcemaps)
-5. **`jekyllServe`** — spawns `jekyll serve`
-
-`gulp liveReload` watches `__sass/` and `__js/` and re-runs the relevant tasks on change.
-
-### Source vs. output directories
+1. **`clean`**: deletes `css/**/*` and `js/**/*`
+2. **`css`**: compiles `__sass/*.scss` (not `_partials`) to `css/`, as unminified plus `.min.css`
+3. **`lintJS`**: runs ESLint on `__js/**/*.js` (flat config in `eslint.config.js`: 2-space indent, single quotes, semicolons, `===`, curly braces, trailing commas, `space-before-function-paren: never`, so write `async(e) =>`)
+4. **`js`**: `jquery` → `js/vendor.min.js` (built but **not loaded**: the site doesn't use jQuery), `bootstrap` → `js/bootstrap.min.js`, `__js/**/*.js` → `js/app.min.js`
 
 | Write here | Gets built to |
 |---|---|
 | `__sass/` | `css/` |
 | `__js/` | `js/app.min.js` |
-| `node_modules/jquery` | `js/vendor.min.js` |
-| `node_modules/bootstrap` | `js/bootstrap.min.js` |
 
-Never edit files in `css/` or `js/` directly — they are regenerated on every build.
+Never edit `css/` or `js/` directly.
 
-## Jekyll structure
+## Site structure
 
-- `_layouts/` — page layouts (Liquid templates)
-- `_includes/` — partials included by layouts; `head.html` and `foot.html` are hand-authored (no longer generated by Gulp)
-- `_config.yml` — site config; requires Jekyll restart to take effect
-- `_site/` — Jekyll build output; not committed
-- Content pages are Markdown files at the repo root (`index.md`, `about.md`, etc.)
-
-## JS dependencies
-
-Bootstrap and jQuery are installed as Yarn dependencies (`package.json`) and bundled directly from `node_modules` by the `js` Gulp task. There is no Bower step.
-
-## ESLint
-
-Config is in `eslint.config.js` (flat config format). Rules enforce: 2-space indent, single quotes, semicolons, `===`, curly braces required, trailing commas in multiline. Linting runs automatically as part of the Gulp build and will fail the build on errors.
+- `_config.yml`: site settings, plus the `gumroad_url`, `instagram_username`, `formid` and `noindex` keys. Restart Jekyll after editing it.
+- `_layouts/`:
+  - `default` (shell)
+  - `home` (hero, The Descent feature, series list, latest posts; content and the `series` list come from `index.md` front matter)
+  - `page` (title plus an optional `kicker`)
+  - `post`
+- `_includes/`:
+  - `head.html`: SEO, Google Fonts (Archivo Black, Inter, IBM Plex Mono), noindex
+  - `header.html`: nav items in a Liquid list at the top
+  - `footer.html`
+  - `foot.html`: scripts
+  - `post-list.html`: `posts=`, optional `limit=`
+- `__sass/_variables.scss`: palette and fonts. `__sass/vendor/bootstrap.scss`: Bootstrap variable overrides and the component imports. `__sass/main.scss`: all site styles.
+- `__js/main.js`: Formspree fetch submit for `form[data-ajax-form]`.
+- `_posts/`: posts. They only need a `title`; the layout defaults to `post`. Permalink is `/blog/:year/:month/:title/`.
+- `img/`: `logo.jpg/.webp` (DH logo, hero and social image), `the-descent-cover.jpg/.webp`, `mark.jpg` (nav), and the favicons. Images were optimised with `sips` and `cwebp`, both available on this Mac.
+- Always use `relative_url` / `absolute_url` for internal links so the `baseurl` switch keeps working.

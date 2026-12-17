@@ -40,6 +40,8 @@ The form posts with `fetch` and shows inline success and error messages. Without
 
 ## Deploying to GitHub Pages
 
+> For the up-to-date project status and the full step-by-step go-live checklist (including verification), see **[CLAUDE.md](CLAUDE.md#project-status-updated-2026-12-17)**.
+
 **Current state: client preview** at <https://nbpayne.github.io/deadmanhologram/> (`baseurl: "/deadmanhologram"`, no `CNAME`). Pages deploys from the `main` branch, `/ (root)`.
 
 ### Going live on deadmanhologram.com
