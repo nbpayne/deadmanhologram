@@ -1,0 +1,34 @@
+---
+layout: page
+title: Contact
+kicker: Get in touch
+---
+<p>Questions, collaborations or just want to say hello? Send a message below, or find me on <a href="https://www.instagram.com/{{ site.instagram_username }}">Instagram</a>.</p>
+
+{% if site.formid and site.formid != "" %}
+<form class="contact-form" action="https://formspree.io/f/{{ site.formid }}" method="POST" data-ajax-form novalidate>
+  <input type="hidden" name="_subject" value="New message from deadmanhologram.com">
+  <div class="visually-hidden" aria-hidden="true">
+    <label for="contact-gotcha">Leave this field empty</label>
+    <input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="contact-name">Name</label>
+    <input class="form-control" type="text" id="contact-name" name="name" autocomplete="name" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="contact-email">Email</label>
+    <input class="form-control" type="email" id="contact-email" name="email" autocomplete="email" required>
+  </div>
+  <div class="mb-4">
+    <label class="form-label" for="contact-message">Message</label>
+    <textarea class="form-control" id="contact-message" name="message" rows="6" required></textarea>
+  </div>
+
+  <button class="btn btn-primary" type="submit">Send message</button>
+  <p class="form-status" role="status" aria-live="polite" hidden></p>
+</form>
+{% else %}
+<p class="notice">The contact form isn't set up yet. In the meantime, please send a message on <a href="https://www.instagram.com/{{ site.instagram_username }}">Instagram</a>.</p>
+{% endif %}

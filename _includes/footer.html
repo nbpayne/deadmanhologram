@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer-tagline">{{ site.tagline }}</p>
+    <ul class="site-footer-links">
+      <li><a href="https://www.instagram.com/{{ site.instagram_username }}">Instagram</a></li>
+      <li><a href="{{ site.gumroad_url }}">Gumroad</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+      <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+    </ul>
+    <p class="site-footer-copy">&copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved.</p>
+  </div>
+</footer>

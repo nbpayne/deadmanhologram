@@ -1,0 +1,89 @@
+@import "bootstrap/scss/mixins/banner";
+@include bsBanner("");
+
+
+@import "../variables";
+
+// Theme overrides (must come before Bootstrap's variables)
+$body-bg: $dh-black;
+$body-color: $dh-bone;
+$body-secondary-color: $dh-muted;
+$primary: $dh-red;
+$secondary: $dh-muted;
+$light: $dh-bone;
+$dark: $dh-black;
+$link-color: $dh-bone;
+$link-hover-color: $dh-red-hi;
+$link-decoration: underline;
+$border-color: $dh-line;
+$font-family-sans-serif: $font-body;
+$font-family-monospace: $font-mono;
+$headings-font-family: $font-display;
+$headings-font-weight: 400;
+$headings-line-height: 1.1;
+$line-height-base: 1.65;
+$border-radius: 2px;
+$border-radius-sm: 2px;
+$border-radius-lg: 2px;
+$btn-font-weight: 600;
+$input-bg: $dh-surface;
+$input-color: $dh-bone;
+$input-border-color: $dh-line;
+$input-focus-bg: $dh-surface;
+$input-focus-color: $dh-bone;
+$input-focus-border-color: $dh-red-hi;
+$input-placeholder-color: $dh-muted;
+$focus-ring-color: rgba($dh-red-hi, .35);
+$input-btn-focus-color: rgba($dh-red-hi, .35);
+$form-label-font-weight: 500;
+$min-contrast-ratio: 4.5;
+$navbar-padding-y: 1rem;
+
+// scss-docs-start import-stack
+// Configuration
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// Layout & components
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+// @import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+// @import "bootstrap/scss/dropdown";
+// @import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+// @import "bootstrap/scss/card";
+// @import "bootstrap/scss/accordion";
+// @import "bootstrap/scss/breadcrumb";
+// @import "bootstrap/scss/pagination";
+// @import "bootstrap/scss/badge";
+// @import "bootstrap/scss/alert";
+// @import "bootstrap/scss/progress";
+// @import "bootstrap/scss/list-group";
+// @import "bootstrap/scss/close";
+// @import "bootstrap/scss/toasts";
+// @import "bootstrap/scss/modal";
+// @import "bootstrap/scss/tooltip";
+// @import "bootstrap/scss/popover";
+// @import "bootstrap/scss/carousel";
+// @import "bootstrap/scss/spinners";
+// @import "bootstrap/scss/offcanvas";
+// @import "bootstrap/scss/placeholders";
+
+// Helpers
+@import "bootstrap/scss/helpers";
+
+// Utilities
+@import "bootstrap/scss/utilities/api";
+// scss-docs-end import-stack

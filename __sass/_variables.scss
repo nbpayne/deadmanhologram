@@ -1,0 +1,14 @@
+// Deadman Hologram palette and type. Shared by vendor/bootstrap.scss and main.scss.
+$dh-black:   #0a0a0b;
+$dh-surface: #131316;
+$dh-line:    #2a2a30;
+$dh-bone:    #ebe7e0; // off-white, taken from the logo
+$dh-muted:   #9a968f;
+$dh-red:     #b8241a; // from The Descent cover
+$dh-red-hi:  #ff5f4c; // brighter red for text on black (AA contrast)
+
+$font-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+$font-body:    Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-mono:    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+$measure: 68ch;

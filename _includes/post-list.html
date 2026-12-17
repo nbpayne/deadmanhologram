@@ -1,0 +1,10 @@
+{%- assign n = include.limit | default: 1000 -%}
+<ul class="post-list">
+  {%- for post in include.posts limit: n %}
+  <li class="post-list-item">
+    <time class="meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+    <h3 class="post-list-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
+  </li>
+  {%- endfor %}
+</ul>

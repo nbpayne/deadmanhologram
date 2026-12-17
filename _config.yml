@@ -1,0 +1,58 @@
+# Site settings
+# _config.yml is not reloaded automatically; restart `gulp` after editing.
+title: Deadman Hologram
+tagline: Archive / Echo / System
+description: >
+  Deadman Hologram is an independent comic series: 6–8 interlinked comics,
+  each paired with a soundscape for an immersive reading experience.
+  The first book is The Descent.
+author: Deadman Hologram
+baseurl: ""
+url: "https://deadmanhologram.com"
+repository: "nbpayne/deadmanhologram"
+locale: en_AU
+lang: en-AU
+logo: /img/logo.jpg
+image: /img/logo.jpg
+
+# Links
+gumroad_url: "https://deadmanhologram.gumroad.com/l/ewxql"
+instagram_username: deadman_hologram
+
+# Formspree form ID (the part after https://formspree.io/f/).
+# Leave blank until the form is created; the contact page shows a notice instead.
+formid:
+
+# Build settings
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+exclude:
+  - CLAUDE.md
+  - eslint.config.js
+  - Gemfile
+  - Gemfile.lock
+  - gulpfile.js
+  - node_modules
+  - package.json
+  - README.md
+  - yarn.lock
+  - .yarn
+  - .yarnrc.yml
+  - .ruby-version
+  - __js
+  - __sass
+permalink: /blog/:year/:month/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: default

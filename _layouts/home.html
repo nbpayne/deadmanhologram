@@ -1,0 +1,55 @@
+---
+layout: default
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <picture>
+      <source srcset="{{ '/img/logo.webp' | relative_url }}" type="image/webp">
+      <img class="hero-logo" src="{{ '/img/logo.jpg' | relative_url }}" alt="Deadman Hologram logo: the letters DH inside a circular sight, with the words Archive / Echo / System" width="1576" height="1260">
+    </picture>
+    <h1 id="hero-title" class="visually-hidden">{{ site.title }}</h1>
+    <p class="hero-lede">{{ page.lede }}</p>
+  </div>
+</section>
+
+<section class="feature" aria-labelledby="feature-title">
+  <div class="container">
+    <div class="feature-grid">
+      <a class="feature-cover" href="{{ site.gumroad_url }}">
+        <picture>
+          <source srcset="{{ '/img/the-descent-cover.webp' | relative_url }}" type="image/webp">
+          <img src="{{ '/img/the-descent-cover.jpg' | relative_url }}" alt="Cover of The Descent by Deadman Hologram and Dion Hamill: a red, melting skull-like face on black" width="782" height="1200" loading="lazy">
+        </picture>
+      </a>
+      <div class="feature-body">
+        <p class="meta">Book one</p>
+        <h2 id="feature-title">The Descent</h2>
+        {{ content }}
+        <p><a class="btn btn-primary btn-lg" href="{{ site.gumroad_url }}">Get the digital version</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="series" aria-labelledby="series-title">
+  <div class="container">
+    <h2 id="series-title" class="meta">The series</h2>
+    <ol class="series-list">
+      {%- for book in page.series %}
+      <li{% if forloop.first %} class="is-current"{% endif %}><span class="series-num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ book }}</li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{%- if site.posts.size > 0 %}
+<section class="latest" aria-labelledby="latest-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="latest-title">From the blog</h2>
+      <a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+    </div>
+    {% include post-list.html posts=site.posts limit=3 %}
+  </div>
+</section>
+{%- endif %}

@@ -1,0 +1,31 @@
+{%- assign nav = "Blog:/blog/,About:/about/,Contact:/contact/" | split: "," -%}
+<header class="site-header">
+  <nav class="navbar navbar-expand-md" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/img/mark.jpg' | relative_url }}" alt="" width="36" height="36">
+        <span>{{ site.title }}</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-bar"></span>
+        <span class="navbar-toggler-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-nav">
+        <ul class="navbar-nav ms-auto">
+          {%- for item in nav -%}
+            {%- assign parts = item | split: ":" -%}
+            {%- assign active = false -%}
+            {%- if page.url contains parts[1] -%}{%- assign active = true -%}{%- endif -%}
+            {%- if parts[1] == "/blog/" and page.collection == "posts" -%}{%- assign active = true -%}{%- endif %}
+          <li class="nav-item">
+            <a class="nav-link{% if active %} active{% endif %}"{% if active %} aria-current="page"{% endif %} href="{{ parts[1] | relative_url }}">{{ parts[0] }}</a>
+          </li>
+          {%- endfor %}
+          <li class="nav-item nav-item-cta">
+            <a class="btn btn-primary btn-sm" href="{{ site.gumroad_url }}">Get the comic</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
