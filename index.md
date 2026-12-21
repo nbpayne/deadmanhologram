@@ -1,6 +1,6 @@
 ---
 layout: home
-title: Comics with a soundtrack
+title: Terrifying and transcendant graphic novels
 lede: An independent comic series in six to eight parts. Each book comes with a soundscape to listen to while you read.
 series:
   - The Descent
