@@ -36,6 +36,7 @@ plugins:
   - jekyll-redirect-from
 exclude:
   - CLAUDE.md
+  - cloudcannon.config.yml
   - eslint.config.js
   - Gemfile
   - Gemfile.lock

@@ -1,7 +1,33 @@
 source: ''
 paths: {}
-collections_config: {}
+collections_config:
+  pages:
+    path: ''
+    name: Pages
+    icon: wysiwyg
+    output: true
+    glob:
+      - '*.md'
+      - '*.html'
+      - 'blog/*.html'
+      - '!README.md'
+      - '!CLAUDE.md'
+  posts:
+    path: _posts
+    name: Posts
+    icon: event_available
+    output: true
+  drafts:
+    path: _drafts
+    name: Drafts
+    icon: edit_note
+    output: false
 collection_groups:
+  - heading: Content
+    collections:
+      - pages
+      - posts
+      - drafts
 _enabled_editors:
 _inputs:
   categories:
