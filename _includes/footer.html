@@ -4,6 +4,9 @@
     <ul class="site-footer-links">
       <li><a href="https://www.instagram.com/{{ site.instagram_username }}">Instagram</a></li>
       <li><a href="{{ site.gumroad_url }}">Gumroad</a></li>
+      {%- if site.kit_form_id and site.kit_form_id != "" %}
+      <li><a href="{{ '/newsletter/' | relative_url }}">Newsletter</a></li>
+      {%- endif %}
       <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
       <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
     </ul>

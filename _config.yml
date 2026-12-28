@@ -26,7 +26,11 @@ instagram_username: deadman_hologram
 
 # Formspree form ID (the part after https://formspree.io/f/).
 # Leave blank until the form is created; the contact page shows a notice instead.
-formid:
+formid: xjyrlbvl
+
+# Kit (kit.com) form ID: the number in app.kit.com/forms/<ID>/subscriptions.
+# Leave blank to hide every newsletter sign-up.
+kit_form_id: 10392193
 
 # Build settings
 markdown: kramdown

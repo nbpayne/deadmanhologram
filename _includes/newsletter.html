@@ -1,0 +1,20 @@
+{%- comment -%}
+  Newsletter sign-up (Kit). Renders nothing until site.kit_form_id is set.
+  Optional params: heading=, text=
+{%- endcomment -%}
+{%- if site.kit_form_id and site.kit_form_id != "" %}
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <p class="meta">Newsletter</p>
+  <h2 id="newsletter-title">{{ include.heading | default: "Join the mailing list" }}</h2>
+  <p>{{ include.text | default: "Get an email when new books and posts come out." }}</p>
+  <form class="newsletter-form" action="https://app.kit.com/forms/{{ site.kit_form_id }}/subscriptions" method="POST" data-ajax-form data-success="Thanks. Check your inbox to confirm your subscription." data-invalid="Please enter a valid email address." novalidate>
+    <label class="visually-hidden" for="newsletter-email">Email address</label>
+    <div class="newsletter-fields">
+      <input class="form-control" type="email" id="newsletter-email" name="email_address" placeholder="you@example.com" autocomplete="email" required>
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </div>
+    <p class="form-status" role="status" aria-live="polite" hidden></p>
+  </form>
+  <p class="newsletter-note">No spam. Unsubscribe any time.</p>
+</section>
+{%- endif %}

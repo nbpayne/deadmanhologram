@@ -42,6 +42,14 @@ layout: default
   </div>
 </section>
 
+{%- if site.kit_form_id and site.kit_form_id != "" %}
+<div class="home-newsletter">
+  <div class="container">
+    {% include newsletter.html %}
+  </div>
+</div>
+{%- endif %}
+
 {%- if site.posts.size > 0 %}
 <section class="latest" aria-labelledby="latest-title">
   <div class="container">

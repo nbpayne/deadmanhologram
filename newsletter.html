@@ -1,0 +1,14 @@
+---
+layout: page
+title: Newsletter
+kicker: Stay in the loop
+permalink: /newsletter/
+---
+<p class="notice" data-subscribed-notice hidden>Thanks for subscribing. Check your inbox for an email asking you to confirm.</p>
+
+{% if site.kit_form_id and site.kit_form_id != "" %}
+<p>Sign up for an email when new Deadman Hologram books and blog posts come out.</p>
+{% include newsletter.html heading="Sign up" text="Enter your email address below." %}
+{% else %}
+<p class="notice">The newsletter isn't set up yet. In the meantime, follow along on <a href="https://www.instagram.com/{{ site.instagram_username }}">Instagram</a>.</p>
+{% endif %}

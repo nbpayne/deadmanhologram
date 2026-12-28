@@ -394,19 +394,72 @@ h2 {
   background: #131316;
 }
 
-.contact-form {
-  max-width: 36rem;
-  margin-top: 2rem;
-}
-.contact-form .form-label {
+.contact-form .form-label,
+.newsletter-form .form-label {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.78rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #9a968f;
 }
-.contact-form .form-control {
+.contact-form .form-control,
+.newsletter-form .form-control {
   padding: 0.75rem 0.9rem;
+}
+
+.contact-form {
+  max-width: 36rem;
+  margin-top: 2rem;
+}
+
+.newsletter {
+  max-width: 68ch;
+  margin-top: 3rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #2a2a30;
+  border-left: 3px solid #ff5f4c;
+  background: #131316;
+}
+.newsletter h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+}
+.newsletter > p:not(.meta) {
+  margin-bottom: 1.25rem;
+}
+
+.newsletter-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+@media (min-width: 576px) {
+  .newsletter-fields {
+    flex-direction: row;
+  }
+  .newsletter-fields .form-control {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .newsletter-fields .btn {
+    flex: 0 0 auto;
+  }
+}
+
+.newsletter-note {
+  margin: 1rem 0 0;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9a968f;
+}
+
+.home-newsletter {
+  padding: 0 0 3rem;
+}
+.home-newsletter .newsletter {
+  margin-top: 0;
 }
 
 .form-status {

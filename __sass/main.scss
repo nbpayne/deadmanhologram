@@ -466,10 +466,8 @@ h2 {
 // ---------------------------------------------------------------------------
 // Forms
 // ---------------------------------------------------------------------------
-.contact-form {
-  max-width: 36rem;
-  margin-top: 2rem;
-
+.contact-form,
+.newsletter-form {
   .form-label {
     font-family: $font-mono;
     font-size: .78rem;
@@ -480,6 +478,66 @@ h2 {
 
   .form-control {
     padding: .75rem .9rem;
+  }
+}
+
+.contact-form {
+  max-width: 36rem;
+  margin-top: 2rem;
+}
+
+// Newsletter sign-up (_includes/newsletter.html)
+.newsletter {
+  max-width: $measure;
+  margin-top: 3rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid $dh-line;
+  border-left: 3px solid $dh-red-hi;
+  background: $dh-surface;
+
+  h2 {
+    margin-bottom: .5rem;
+    font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  }
+
+  > p:not(.meta) {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.newsletter-fields {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+
+  @media (min-width: 576px) {
+    flex-direction: row;
+
+    .form-control {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .btn {
+      flex: 0 0 auto;
+    }
+  }
+}
+
+.newsletter-note {
+  margin: 1rem 0 0;
+  font-family: $font-mono;
+  font-size: .72rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: $dh-muted;
+}
+
+.home-newsletter {
+  padding: 0 0 3rem;
+
+  .newsletter {
+    margin-top: 0;
   }
 }
 

@@ -2,7 +2,7 @@
 
 Guidance for Claude Code when working in this repository. **Read "Project status" first.** It records where the project is and what's left to do.
 
-## Project status (updated 2026-12-17)
+## Project status (updated 2026-12-28)
 
 This repo is the new website for **Deadman Hologram**, an independent comic series by the client. It replaces the client's old GoDaddy Website Builder site at deadmanhologram.com. The repo owner (Nick) is building it for the client.
 
@@ -21,13 +21,14 @@ This repo is the new website for **Deadman Hologram**, an independent comic seri
 
 ### Remaining tasks (in order)
 
-1. **Formspree contact form.** Blocked until Nick confirms the recipient email.
-   - Nick, or the client, signs up at <https://formspree.io> with that email and creates a form. **Claude must not create the account or enter credentials;** that's the user's job.
-   - Put the form ID (the part after `https://formspree.io/f/`) in `formid:` in `_config.yml`, then commit and push.
-   - Check: `/contact/` now shows the form, not the "isn't set up yet" notice. Ask Nick to send a real test message and confirm it arrives. With a fake ID, the inline error path was already tested and works.
+1. **Formspree contact form.** The form ID `xjyrlbvl` is set in `formid:` and pushed, so `/contact/` shows the live form. **Still to do:** Nick sends a real test message on the preview and confirms it arrives. The inline error path was already tested with a fake ID.
 2. **About page copy.** `about.md` holds placeholder text drawn from the blog post and is marked `TODO(owner)`. Replace it with the client's own bio when Nick supplies it. Don't invent biographical facts.
-3. **Client review.** Make any changes the client asks for and push to `main`, which updates the preview. Then wait for Nick to say the client has approved.
-4. **Go live on deadmanhologram.com.** Do this **only after Nick explicitly confirms approval.**
+3. **Mailing list (Kit).** Replaces the GoDaddy mailing list. Kit's free Newsletter plan was chosen for its subscriber cap (10,000 per late-2026 reviews; check kit.com/pricing). `_includes/newsletter.html` renders on every post, on the home page (between the series list and the blog) and at `/newsletter/`, and the footer gets a Newsletter link. All of it is hidden if `kit_form_id:` in `_config.yml` is blank. Done: Nick created the Kit account and published the form; `kit_form_id: 10392193` is set and pushed. Kit's hosted share page for the form is <https://michael-moffatt.kit.com/9ad08eb4b9>. **Claude must not create accounts or enter credentials in Kit.** Still to do:
+   - Check: submit a real address on the preview. The inline "check your inbox" message should show, the confirmation email should arrive (and not in spam), and the subscriber should appear in Kit. Not yet tested against the live form.
+   - Export the GoDaddy subscriber list as CSV **before** cancelling anything at GoDaddy. Import it into Kit tagged `godaddy-import`.
+   - In the Kit form settings, make sure double opt-in is on. Set the after-subscribe redirect to `https://deadmanhologram.com/newsletter/?subscribed=1`; this only works after go-live and only matters for visitors without JS.
+4. **Client review.** Make any changes the client asks for and push to `main`, which updates the preview. Then wait for Nick to say the client has approved.
+5. **Go live on deadmanhologram.com.** Do this **only after Nick explicitly confirms approval.**
    1. In `_config.yml`:
       - set `baseurl: ""`
       - set `url: "https://deadmanhologram.com"`
@@ -46,8 +47,9 @@ This repo is the new website for **Deadman Hologram**, an independent comic seri
    7. Check DNS with `dig +short deadmanhologram.com A` and `dig +short www.deadmanhologram.com`. Propagation can take hours.
    8. Once GitHub has issued the certificate (the API field `https_certificate.state` reads `approved`), turn on HTTPS: `gh api -X PUT repos/nbpayne/deadmanhologram/pages -F https_enforced=true`
    9. Check: `curl -sI https://deadmanhologram.com/` returns 200, and `http://` and `www` redirect to `https://deadmanhologram.com/`. All pages load, `/f/welcome-to-deadman-hologram/` redirects, and no page has the `robots` noindex meta.
-   10. Optional after launch: in `robots.txt`, the sitemap line already points at deadmanhologram.com. Submit the sitemap in Google Search Console if Nick wants.
-5. Update this "Project status" section as tasks are completed.
+   10. Optional: authenticate the sending domain in Kit (Settings → Email → domain authentication) by adding its DNS records in GoDaddy. Same rule as other DNS changes: only with Nick's go-ahead.
+   11. Optional after launch: in `robots.txt`, the sitemap line already points at deadmanhologram.com. Submit the sitemap in Google Search Console if Nick wants.
+6. Update this "Project status" section as tasks are completed.
 
 ### Rules for this project
 - Never push DNS changes, cancel GoDaddy services, or go live without Nick's explicit go-ahead in the current session.
@@ -93,7 +95,7 @@ Never edit `css/` or `js/` directly.
 
 ## Site structure
 
-- `_config.yml`: site settings, plus the `gumroad_url`, `instagram_username`, `formid` and `noindex` keys. Restart Jekyll after editing it.
+- `_config.yml`: site settings, plus the `gumroad_url`, `instagram_username`, `formid`, `kit_form_id` and `noindex` keys. Restart Jekyll after editing it.
 - `_layouts/`:
   - `default` (shell)
   - `home` (hero, The Descent feature, series list, latest posts; content and the `series` list come from `index.md` front matter)
@@ -105,8 +107,9 @@ Never edit `css/` or `js/` directly.
   - `footer.html`
   - `foot.html`: scripts
   - `post-list.html`: `posts=`, optional `limit=`
+  - `newsletter.html`: Kit sign-up block, optional `heading=` / `text=`. Renders nothing while `site.kit_form_id` is blank
 - `__sass/_variables.scss`: palette and fonts. `__sass/vendor/bootstrap.scss`: Bootstrap variable overrides and the component imports. `__sass/main.scss`: all site styles.
-- `__js/main.js`: Formspree fetch submit for `form[data-ajax-form]`.
+- `__js/main.js`: fetch submit for every `form[data-ajax-form]` (Formspree contact and Kit newsletter). Optional `data-success` / `data-invalid` attributes set the messages. Also shows the `/newsletter/?subscribed=1` notice.
 - `_posts/`: posts. They only need a `title`; the layout defaults to `post`. Permalink is `/blog/:year/:month/:title/`.
 - `img/`: `logo.jpg/.webp` (DH logo, hero and social image), `the-descent-cover.jpg/.webp`, `mark.jpg` (nav), and the favicons. Images were optimised with `sips` and `cwebp`, both available on this Mac.
 - Always use `relative_url` / `absolute_url` for internal links so the `baseurl` switch keeps working.
