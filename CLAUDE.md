@@ -11,6 +11,7 @@ This repo is the new website for **Deadman Hologram**, an independent comic seri
 - **GitHub:** repo `nbpayne/deadmanhologram` (public). Pages builds from `main` at `/ (root)` with the classic `github-pages` Jekyll build. There's no Actions workflow. Every push to `main` redeploys. The `gh` CLI is installed and logged in as `nbpayne`.
 - **Branches:** `site-rebuild` is the original feature branch and is the same as `main`. Work on `main` directly or on a new branch, as asked.
 - **Live config:** `_config.yml` has `baseurl: ""` and `url: "https://deadmanhologram.com"`, with no `noindex`. The `CNAME` file holds `deadmanhologram.com`. Pages has the custom domain set, a certificate issued (covers apex and `www`, auto-renews) and HTTPS enforced.
+- **CMS:** CloudCannon (site `deadmanhologram`, branch `main`) edits content and commits to `main`. Collections are defined in `cloudcannon.config.yml`; uploads go to `img/uploads/`. The Gemfile deliberately doesn't use the `github-pages` gem: it forces safe mode in production builds, which blocks CloudCannon's `cloudcannon-jekyll` plugin and leaves the editor sidebar empty. GitHub Pages ignores the Gemfile, so keep its pins matching the GitHub Pages versions.
 - **DNS (GoDaddy, Nick's account):** apex `A`/`AAAA` point at GitHub Pages; `www` is a `CNAME` to `nbpayne.github.io`. Email is **Microsoft 365 via GoDaddy**: never touch the MX, TXT or `autodiscover` records.
 
 ### Already done
@@ -40,7 +41,7 @@ This repo is the new website for **Deadman Hologram**, an independent comic seri
 
 **Install dependencies (first time):**
 ```sh
-bundle install   # Jekyll and Ruby gems (github-pages)
+bundle install   # Jekyll 3.10 and plugins, pinned to match GitHub Pages
 yarn             # Gulp, Sass, ESLint, Bootstrap
 ```
 
