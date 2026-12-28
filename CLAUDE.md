@@ -21,14 +21,13 @@ This repo is the new website for **Deadman Hologram**, an independent comic seri
 
 ### Remaining tasks (in order)
 
-1. **Formspree contact form.** The form ID `xjyrlbvl` is set in `formid:` and pushed, so `/contact/` shows the live form. **Still to do:** Nick sends a real test message on the preview and confirms it arrives. The inline error path was already tested with a fake ID.
+1. **Formspree contact form.** The form ID `xjyrlbvl` is set in `formid:` and pushed, so `/contact/` shows the live form. **Done:** Nick sent a real test message on the preview on 2026-12-28 and it arrived.
 2. **About page copy.** `about.md` holds placeholder text drawn from the blog post and is marked `TODO(owner)`. Replace it with the client's own bio when Nick supplies it. Don't invent biographical facts.
 3. **Mailing list (Kit).** Replaces the GoDaddy mailing list. Kit's free Newsletter plan was chosen for its subscriber cap (10,000 per late-2026 reviews; check kit.com/pricing). `_includes/newsletter.html` renders on every post, on the home page (between the series list and the blog) and at `/newsletter/`, and the footer gets a Newsletter link. All of it is hidden if `kit_form_id:` in `_config.yml` is blank. Done: Nick created the Kit account and published the form; `kit_form_id: 10392193` is set and pushed. Kit's hosted share page for the form is <https://michael-moffatt.kit.com/9ad08eb4b9>. **Claude must not create accounts or enter credentials in Kit.** Still to do:
-   - Check: submit a real address on the preview. The inline "check your inbox" message should show, the confirmation email should arrive (and not in spam), and the subscriber should appear in Kit. Not yet tested against the live form.
+   - Done 2026-12-28: Nick tested a real sign-up on the preview and checked the Kit settings (double opt-in, redirect).
    - Export the GoDaddy subscriber list as CSV **before** cancelling anything at GoDaddy. Import it into Kit tagged `godaddy-import`.
-   - In the Kit form settings, make sure double opt-in is on. Set the after-subscribe redirect to `https://deadmanhologram.com/newsletter/?subscribed=1`; this only works after go-live and only matters for visitors without JS.
 4. **Client review.** Make any changes the client asks for and push to `main`, which updates the preview. Then wait for Nick to say the client has approved.
-5. **Go live on deadmanhologram.com.** Do this **only after Nick explicitly confirms approval.**
+5. **Go live on deadmanhologram.com.** Do this **only after Nick explicitly confirms approval.** Steps 1–3 are done on the unpushed local branch `go-live` (2026-12-28). Merge it into `main` and push only on Nick's go-ahead: the preview URL stops working once it's live.
    1. In `_config.yml`:
       - set `baseurl: ""`
       - set `url: "https://deadmanhologram.com"`
@@ -47,6 +46,7 @@ This repo is the new website for **Deadman Hologram**, an independent comic seri
    7. Check DNS with `dig +short deadmanhologram.com A` and `dig +short www.deadmanhologram.com`. Propagation can take hours.
    8. Once GitHub has issued the certificate (the API field `https_certificate.state` reads `approved`), turn on HTTPS: `gh api -X PUT repos/nbpayne/deadmanhologram/pages -F https_enforced=true`
    9. Check: `curl -sI https://deadmanhologram.com/` returns 200, and `http://` and `www` redirect to `https://deadmanhologram.com/`. All pages load, `/f/welcome-to-deadman-hologram/` redirects, and no page has the `robots` noindex meta.
+   - **Email is Microsoft 365, bought through GoDaddy** (MX `deadmanhologram-com.mail.protection.outlook.com`, `autodiscover` CNAME, `NETORGFT…onmicrosoft.com` TXT). Leave MX, TXT and `autodiscover` records untouched, and never cancel the Microsoft 365 plan along with Website Builder. The SPF record (`include:secureserver.net … -all`) doesn't include `spf.protection.outlook.com`, so Nick should check it with GoDaddy.
    10. Optional: authenticate the sending domain in Kit (Settings → Email → domain authentication) by adding its DNS records in GoDaddy. Same rule as other DNS changes: only with Nick's go-ahead.
    11. Optional after launch: in `robots.txt`, the sitemap line already points at deadmanhologram.com. Submit the sitemap in Google Search Console if Nick wants.
 6. Update this "Project status" section as tasks are completed.
