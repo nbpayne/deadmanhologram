@@ -8,10 +8,8 @@ kicker: Get in touch
 {% if site.formid and site.formid != "" %}
 <form class="contact-form" action="https://formspree.io/f/{{ site.formid }}" method="POST" data-ajax-form novalidate>
   <input type="hidden" name="_subject" value="New message from deadmanhologram.com">
-  <div class="visually-hidden" aria-hidden="true">
-    <label for="contact-gotcha">Leave this field empty</label>
-    <input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
-  </div>
+  <!-- Formspree honeypot. Must be display:none (not visually-hidden) so browser autofill and password managers skip it. -->
+  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
   <div class="mb-3">
     <label class="form-label" for="contact-name">Name</label>
