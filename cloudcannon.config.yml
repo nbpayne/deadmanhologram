@@ -1,0 +1,22 @@
+source: ''
+paths: {}
+collections_config: {}
+collection_groups:
+_enabled_editors:
+_inputs:
+  categories:
+    type: multiselect
+    options:
+      allow_create: true
+  tags:
+    type: multiselect
+    options:
+      allow_create: true
+_select_data: {}
+_structures: {}
+_editables: {}
+commit_templates: []
+base_url:
+editor:
+source_editor:
+timezone: Etc/UTC
